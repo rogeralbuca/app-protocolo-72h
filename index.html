@@ -6,17 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- SEO Meta Tags -->
-  <title>Aplicação | Protocolo 72H</title>
+  <title>Diagnóstico e Checklist 72H | Protocolo 72H</title>
   <meta name="description"
-    content="Aplicação para preparar sua família de forma gradual para sobreviver a qualquer colapso urbano. Um plano prático de 72 horas para água, alimentação, energia, segurança e evasão.">
+    content="Diagnóstico interativo e checklist de preparação familiar urbana para as primeiras 72 horas sem energia, água ou sinal. Plano prático em 5 pilares.">
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Checklist de Preparação Familiar | Protocolo 72H">
+  <meta property="og:title" content="Diagnóstico e Checklist de Preparação Familiar | Protocolo 72H">
   <meta property="og:description"
-    content="Prepare sua família de forma gradual para sobreviver a qualquer colapso urbano. Plano prático de 72 horas.">
+    content="Avalie a nota de preparo da sua casa em 5 pilares urbanos e gere o diagnóstico da sua família.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://protocolo72h.blog.br/">
+  <meta property="og:url" content="https://app.protocolo72h.blog.br/">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,8 +43,8 @@
     <!-- Tactical Status Dashboard -->
     <div class="status-card progress-card">
       <div class="card-header-tactical">
-        <span class="card-title">STATUS DA PREPARAÇÃO</span>
-        <span class="operation-code" id="operation-code">OPERANDO: 0%</span>
+        <span class="card-title">STATUS DA PREPARAÇÃO (5 PILARES URBANOS)</span>
+        <span class="operation-code" id="operation-code">PREPARO: 0%</span>
       </div>
       <div class="progress-container-tactical">
         <div class="progress-bar-glow" id="progress-bar-glow" style="width: 0%;"></div>
@@ -65,11 +65,10 @@
       </div>
     </div>
 
-    <!-- Top Alert Banner (Urgency) -->
+    <!-- Top Diagnostic Banner -->
     <div class="urgency-banner" id="urgency-banner">
       <div class="banner-content">
-        <span class="banner-text"><strong>URGENTE:</strong> A crise não avisa quando vai chegar. Prepare sua família
-          hoje antes que o sistema entre em colapso.</span>
+        <span class="banner-text"><strong>DIAGNÓSTICO 72H:</strong> Avalie o nível real de preparo da sua casa para 72 horas sem energia, água ou sinal.</span>
       </div>
     </div>
 
@@ -90,7 +89,7 @@
               <!-- Injected SVG -->
             </div>
             <div>
-              <h2 class="pillar-title" id="pillar-active-title">Pilar 1: Água</h2>
+              <h2 class="pillar-title" id="pillar-active-title">Pilar 1: Água e Purificação</h2>
               <p class="pillar-description" id="pillar-active-desc">Sem água, o plano falha nas primeiras 24 horas.</p>
             </div>
           </div>
@@ -103,20 +102,20 @@
 
         <!-- Bottom Action Controls -->
         <div class="bottom-actions">
-          <button class="action-secondary-btn" id="btn-reset-checklist">
+          <button type="button" class="action-secondary-btn" id="btn-reset-checklist">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
             </svg>
             Reiniciar Preparação
           </button>
           <div class="navigation-buttons">
-            <button class="action-secondary-btn" id="btn-prev-pillar">
+            <button type="button" class="action-secondary-btn" id="btn-prev-pillar">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
               Anterior
             </button>
-            <button class="action-secondary-btn" id="btn-next-pillar">
+            <button type="button" class="action-secondary-btn" id="btn-next-pillar">
               Próximo
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="9 18 15 12 9 6"></polyline>
@@ -135,19 +134,26 @@
           <line x1="12" y1="9" x2="12" y2="13" />
           <line x1="12" y1="17" x2="12.01" y2="17" />
         </svg>
-        <span class="alert-text"><strong>AVISO DE PRIVACIDADE:</strong> Este aplicativo opera de forma 100% local e
-          privada. Seus dados são salvos <strong>apenas no navegador (localStorage)</strong> deste dispositivo e nunca
-          são enviados a servidores externos. Limpar os dados do navegador apagará seu progresso. Use a opção abaixo
-          para imprimir seu checklist.</span>
+        <span class="alert-text"><strong>SALVAMENTO E PRIVACIDADE (LGPD):</strong> Seu progresso é salvo
+          automaticamente neste navegador. Ao informar seu nome e contato para salvar ou imprimir seu diagnóstico, seus
+          dados são usados exclusivamente para registrar e enviar o resumo da sua preparação.</span>
       </div>
       <div class="footer-actions">
-        <button class="action-secondary-btn" id="btn-print-checklist">
+        <button type="button" class="action-primary-btn" id="btn-print-checklist">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          Imprimir Checklist Completo
+          Salvar / Imprimir Diagnóstico Completo
+        </button>
+        <button type="button" class="action-secondary-btn" id="btn-export-diagnosis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Baixar Resumo (.txt)
         </button>
       </div>
       <div class="copyright-info">
@@ -157,7 +163,87 @@
 
   </div>
 
+  <!-- Sticky CTA Bar to R$ 47 Landing Page -->
+  <aside class="sticky-lp-bar" id="sticky-lp-cta" aria-label="Oferta do Manual Completo Protocolo 72H">
+    <div class="sticky-lp-content">
+      <div class="sticky-lp-copy">
+        <span class="sticky-lp-price">R$ 47</span>
+        <span class="sticky-lp-text">Quer o passo a passo completo dos 5 pilares em 15 min/dia?</span>
+      </div>
+      <a
+        id="sticky-lp-link"
+        href="https://lp.protocolo72h.blog.br/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="sticky-lp-btn"
+      >
+        Ver Manual Protocolo 72H →
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mandatory Lead Capture Modal for Diagnosis Saving / Printing -->
+  <div class="lead-modal-backdrop" id="lead-capture-modal" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title" hidden>
+    <div class="lead-modal">
+      <button type="button" class="lead-modal-close" id="btn-close-lead-modal" aria-label="Fechar formulário">
+        &times;
+      </button>
+
+      <div class="lead-score-pill" id="lead-modal-score-summary">
+        Sua nota atual: 0% (0 de 0 itens)
+      </div>
+
+      <h2 id="lead-modal-title" class="lead-modal-title">Salve seu Diagnóstico 72H</h2>
+      <p class="lead-modal-subtitle">
+        Informe seu nome e um contato válido para liberar a impressão em PDF ou o download do resumo completo com os itens prioritários da sua casa.
+      </p>
+
+      <form id="lead-capture-form" novalidate>
+        <div class="lead-field">
+          <label for="lead-name">Seu nome</label>
+          <input
+            type="text"
+            id="lead-name"
+            name="name"
+            placeholder="Ex.: Rafael Lima"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="lead-field">
+          <label for="lead-contact">WhatsApp ou E-mail</label>
+          <input
+            type="text"
+            id="lead-contact"
+            name="contact"
+            placeholder="(11) 99999-9999 ou seu@email.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <p class="lead-error" id="lead-form-error" role="alert" hidden></p>
+
+        <button type="submit" class="action-primary-btn lead-submit-btn" id="btn-lead-submit">
+          Liberar Diagnóstico Completo
+        </button>
+      </form>
+
+      <p class="lead-lgpd-note">
+        Seus dados ficam protegidos (LGPD) e não enviamos spam. Quer resolver as lacunas mais rápido?
+        <a id="modal-lp-link" href="https://lp.protocolo72h.blog.br/" target="_blank" rel="noopener noreferrer">
+          Conheça o Manual Completo por R$ 47
+        </a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite" hidden></div>
+
   <!-- Scripts -->
+  <script src="config.js"></script>
   <script src="checklist-data.js"></script>
   <script src="app.js"></script>
 </body>
