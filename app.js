@@ -13,7 +13,8 @@ const CHECK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 
 const APP_CONFIG = window.APP_CONFIG || {
   landingPageUrl: "https://lp.protocolo72h.blog.br/",
-  leadWebhookUrl: "SUBSTITUIR_WEBHOOK_URL",
+  leadNotificationEmail: "suporte@protocolo72h.blog.br",
+  leadWebhookUrl: "/api/send-diagnosis.php",
   metaPixelId: "SUBSTITUIR_META_PIXEL_ID",
   clarityProjectId: "SUBSTITUIR_CLARITY_ID",
   localLeadsStorageKey: "protocolo72h_lead_profile",
@@ -389,7 +390,7 @@ class ProtocoloApp {
     };
   }
 
-  requestDiagnosisAction(action) {
+  async requestDiagnosisAction(action) {
     const savedLead = this.loadSavedLead();
     if (savedLead) {
       const stats = this.getStatsSummary();
@@ -398,13 +399,79 @@ class ProtocoloApp {
         completedCount: stats.completedCount,
         totalCount: stats.totalCount,
         pillarsBreakdown: stats.pillarsBreakdown,
+        action,
         updatedAt: new Date().toISOString()
       });
+
+      if (savedLead.deliveryMode === "local_fallback") {
+        const deliveryMode = await this.sendLeadSubmission(updatedLead, action);
+        if (deliveryMode !== "local_fallback") {
+          this.saveLeadLocally(updatedLead, deliveryMode);
+          updatedLead.deliveryMode = deliveryMode;
+        }
+      }
+
       this.executeDiagnosisAction(action, updatedLead);
       return;
     }
 
     this.openLeadModal(action);
+  }
+
+  getLeadEndpointUrl() {
+    if (isConfiguredValue(APP_CONFIG.leadWebhookUrl)) {
+      return APP_CONFIG.leadWebhookUrl.trim();
+    }
+    return "/api/send-diagnosis.php";
+  }
+
+  async sendLeadSubmission(payload, actionToRun) {
+    const endpoint = this.getLeadEndpointUrl();
+    if (!endpoint) {
+      return "local_fallback";
+    }
+
+    const requestBody = Object.assign({}, payload, { action: actionToRun });
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 8000) : null;
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(requestBody),
+        signal: controller ? controller.signal : undefined
+      });
+
+      const responseText = await response.text().catch(() => "");
+      let result = null;
+      try {
+        result = responseText ? JSON.parse(responseText) : null;
+      } catch (parseErr) {
+        result = null;
+      }
+
+      if (!response.ok) {
+        console.warn("[Protocolo72H] Falha no envio HTTP:", response.status, result || responseText);
+        return "local_fallback";
+      }
+
+      if (result && result.ok === false) {
+        console.warn("[Protocolo72H] Backend recusou o envio:", result);
+        return "local_fallback";
+      }
+
+      console.info("[Protocolo72H] Diagnóstico enviado com sucesso:", result || response.status);
+      return result && result.delivery ? result.delivery : "email";
+    } catch (err) {
+      console.warn("[Protocolo72H] Envio indisponível ou expirou; usando fallback local:", err);
+      return "local_fallback";
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+    }
   }
 
   openLeadModal(action) {
@@ -478,21 +545,7 @@ class ProtocoloApp {
       this.btnLeadSubmit.textContent = "Salvando diagnóstico...";
     }
 
-    let deliveryMode = "local_fallback";
-    if (isConfiguredValue(APP_CONFIG.leadWebhookUrl)) {
-      try {
-        const response = await fetch(APP_CONFIG.leadWebhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (response.ok) {
-          deliveryMode = "webhook";
-        }
-      } catch (err) {
-        console.warn("Webhook indisponível; usando fallback local:", err);
-      }
-    }
+    const deliveryMode = await this.sendLeadSubmission(payload, actionToRun);
 
     const savedRecord = this.saveLeadLocally(payload, deliveryMode);
     trackPixelEvent("Lead", {
@@ -506,8 +559,8 @@ class ProtocoloApp {
 
     this.closeLeadModal();
     this.showToast(
-      deliveryMode === "webhook"
-        ? "Diagnóstico registrado com sucesso! Preparando arquivo..."
+      deliveryMode !== "local_fallback"
+        ? "Diagnóstico enviado com sucesso! Preparando arquivo..."
         : "Diagnóstico salvo localmente no dispositivo! Preparando arquivo..."
     );
 

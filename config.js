@@ -8,12 +8,16 @@ window.APP_CONFIG = {
   /** URL da Landing Page oficial (oferta de R$ 47,00) */
   landingPageUrl: "https://lp.protocolo72h.blog.br/",
 
+  /** E-mail de destino para receber os diagnósticos preenchidos (configurado no .env do servidor) */
+  leadNotificationEmail: "suporte@protocolo72h.blog.br",
+
   /**
-   * Endpoint HTTP (POST JSON) para envio de leads capturados no diagnóstico
-   * (ex.: Make, n8n, ManyChat Webhook, Formspree ou API própria).
-   * Enquanto mantiver `SUBSTITUIR_WEBHOOK_URL`, o App utiliza fallback local em localStorage.
+   * Endpoint backend (POST JSON) para envio de leads via SMTP próprio (Hostinger).
+   * - Localmente ou em VPS Node.js: atendido por `server.js` em `/api/send-diagnosis.php`.
+   * - Em hospedagem/VPS PHP (Nginx + PHP-FPM / Apache): atendido por `api/send-diagnosis.php`.
+   * Também aceita URL absoluta de qualquer webhook externo (Make, n8n, API própria).
    */
-  leadWebhookUrl: "SUBSTITUIR_WEBHOOK_URL",
+  leadWebhookUrl: "/api/send-diagnosis.php",
 
   /** ID opcional do Meta Pixel (substitua `SUBSTITUIR_META_PIXEL_ID` para ativar) */
   metaPixelId: "SUBSTITUIR_META_PIXEL_ID",

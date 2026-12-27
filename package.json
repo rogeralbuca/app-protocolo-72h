@@ -1,0 +1,12 @@
+{
+  "name": "app-protocolo-72h",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Diagnóstico e Checklist de Preparação Familiar | Protocolo 72H",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^11.4.1"
+  }
+}

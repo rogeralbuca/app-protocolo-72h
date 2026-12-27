@@ -1,0 +1,12 @@
+# Bloqueia acesso HTTP direto a arquivos sensíveis e de backend (Apache / OpenLiteSpeed)
+<FilesMatch "^(\.env.*|\.git.*|leads\.jsonl|server\.js|package\.json|package-lock\.json|README\.md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+Options -Indexes
